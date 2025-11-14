@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Volunteer Detail{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3>{{ volunteer.first_name }} {{ volunteer.last_name }}</h3>
+                <div class="mt-2">
+                    {% if volunteer.is_approved %}
+                        <span class="badge bg-success">Approved</span>
+                    {% else %}
+                        <span class="badge bg-warning">Pending Approval</span>
+                    {% endif %}
+                    {% if volunteer.synced_to_hubspot %}
+                        <span class="badge bg-info">Synced to HubSpot</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Contact Information</h5>
+                        <p><strong>Email:</strong> {{ volunteer.email }}</p>
+                        <p><strong>Phone:</strong> {{ volunteer.phone|default:"Not provided" }}</p>
+                        <p><strong>Address:</strong> {{ volunteer.address|linebreaks|default:"Not provided" }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Personal Information</h5>
+                        <p><strong>Date of Birth:</strong> {{ volunteer.date_of_birth|date:"M d, Y"|default:"Not provided" }}</p>
+                        <p><strong>Gender:</strong> {{ volunteer.gender|default:"Not provided" }}</p>
+                        <p><strong>Emergency Contact:</strong> {{ volunteer.emergency_contact|default:"Not provided" }}</p>
+                        <p><strong>Emergency Phone:</strong> {{ volunteer.emergency_phone|default:"Not provided" }}</p>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <h5>Skills & Availability</h5>
+                        <p><strong>Skills:</strong> {{ volunteer.skills|linebreaks|default:"Not provided" }}</p>
+                        <p><strong>Availability:</strong> {{ volunteer.availability|linebreaks|default:"Not provided" }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>System Information</h5>
+                        <p><strong>Created:</strong> {{ volunteer.created_at|date:"M d, Y H:i" }}</p>
+                        <p><strong>Updated:</strong> {{ volunteer.updated_at|date:"M d, Y H:i" }}</p>
+                        {% if volunteer.approved_at %}
+                            <p><strong>Approved:</strong> {{ volunteer.approved_at|date:"M d, Y H:i" }}</p>
+                            <p><strong>Approved By:</strong> {{ volunteer.approved_by.username }}</p>
+                        {% endif %}
+                        {% if volunteer.synced_to_hubspot %}
+                            <p><strong>HubSpot ID:</strong> {{ volunteer.hubspot_id }}</p>
+                            <p><strong>Last Synced:</strong> {{ volunteer.last_synced|date:"M d, Y H:i" }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'update_volunteer' volunteer.pk %}" class="btn btn-warning">Edit</a>
+                <a href="{% url 'delete_volunteer' volunteer.pk %}" class="btn btn-danger">Delete</a>
+                <a href="{% url 'view_volunteers' %}" class="btn btn-secondary">Back to List</a>
+                {% if volunteer.hubspot_id %}
+                    <a href="{% url 'view_contact_hubspot' volunteer.hubspot_id %}" class="btn btn-info">View in HubSpot</a>
+                {% endif %}
+                {% if not volunteer.is_approved and user.is_staff %}
+                    <a href="{% url 'approve_volunteer' volunteer.pk %}" class="btn btn-success">Approve & Sync</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <p><a href="{% url 'update_volunteer' volunteer.pk %}">Edit Volunteer</a></p>
+                <p><a href="{% url 'delete_volunteer' volunteer.pk %}">Delete Volunteer</a></p>
+                {% if volunteer.email %}
+                    <p><a href="{% url 'view_contact_hubspot' volunteer.email %}">Find in HubSpot by Email</a></p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

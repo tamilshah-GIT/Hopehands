@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload CSV{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h3>Upload Volunteer CSV</h3>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Upload a CSV file containing volunteer data. The CSV should have the following columns:</p>
+                <ul class="text-muted small">
+                    <li>email (required)</li>
+                    <li>first_name (required)</li>
+                    <li>last_name (required)</li>
+                    <li>phone</li>
+                    <li>address</li>
+                    <li>date_of_birth (YYYY-MM-DD)</li>
+                    <li>gender</li>
+                    <li>skills</li>
+                    <li>availability</li>
+                    <li>emergency_contact</li>
+                    <li>emergency_phone</li>
+                </ul>
+
+                <div class="alert alert-info">
+                    <strong>Note:</strong> All volunteers uploaded via CSV will be in pending approval status. Use the admin panel or volunteer detail page to approve them.
+                </div>
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        {{ form.csv_file.label_tag }}
+                        {{ form.csv_file }}
+                        {% if form.csv_file.errors %}
+                            <div class="text-danger">{{ form.csv_file.errors }}</div>
+                        {% endif %}
+                        <div class="form-text">{{ form.csv_file.help_text }}</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Upload CSV</button>
+                    <a href="{% url 'view_volunteers' %}" class="btn btn-secondary">Back to Volunteers</a>
+                </form>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5>Sample CSV Format</h5>
+            </div>
+            <div class="card-body">
+                <pre class="bg-light p-2 small">email,first_name,last_name,phone,address,date_of_birth,gender,skills,availability,emergency_contact,emergency_phone
+john.doe@example.com,John,Doe,+1234567890,123 Main St,1990-05-15,Male,Teaching,Weekends,Jane Doe,+1987654321
+jane.smith@example.com,Jane,Smith,+0987654321,456 Oak Ave,1985-03-20,Female,Cooking,Evenings,John Smith,+1123456789</pre>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

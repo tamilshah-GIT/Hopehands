@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}View Volunteers{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>All Volunteers</h2>
+    <a href="{% url 'create_volunteer' %}" class="btn btn-primary">Add New Volunteer</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th>HubSpot Sync</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for volunteer in volunteers %}
+            <tr>
+                <td>{{ volunteer.first_name }} {{ volunteer.last_name }}</td>
+                <td>{{ volunteer.email }}</td>
+                <td>{{ volunteer.phone|default:"N/A" }}</td>
+                <td>
+                    {% if volunteer.is_approved %}
+                        <span class="badge bg-success">Approved</span>
+                    {% else %}
+                        <span class="badge bg-warning">Pending</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if volunteer.synced_to_hubspot %}
+                        <span class="badge bg-info">Synced</span>
+                        {% if volunteer.hubspot_id %}
+                            <br><small>{{ volunteer.hubspot_id }}</small>
+                        {% endif %}
+                    {% else %}
+                        <span class="badge bg-secondary">Not Synced</span>
+                    {% endif %}
+                </td>
+                <td>{{ volunteer.created_at|date:"M d, Y" }}</td>
+                <td>
+                    <a href="{% url 'volunteer_detail' volunteer.pk %}" class="btn btn-sm btn-info">View</a>
+                    <a href="{% url 'update_volunteer' volunteer.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="{% url 'delete_volunteer' volunteer.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                    {% if not volunteer.is_approved and user.is_staff %}
+                        <a href="{% url 'approve_volunteer' volunteer.pk %}" class="btn btn-sm btn-success">Approve</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="text-center">No volunteers found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Volunteer{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">Delete Volunteer</h4>
+            </div>
+            <div class="card-body">
+                <p>Are you sure you want to delete the volunteer <strong>{{ volunteer.first_name }} {{ volunteer.last_name }}</strong>?</p>
+
+                <div class="alert alert-warning">
+                    <strong>Warning:</strong> This action cannot be undone. If this volunteer is synced with HubSpot, the record will also be deleted from HubSpot.
+                </div>
+
+                <div class="mt-3">
+                    <h6>Volunteer Details:</h6>
+                    <ul class="list-unstyled">
+                        <li><strong>Name:</strong> {{ volunteer.first_name }} {{ volunteer.last_name }}</li>
+                        <li><strong>Email:</strong> {{ volunteer.email }}</li>
+                        <li><strong>Status:</strong>
+                            {% if volunteer.is_approved %}
+                                <span class="badge bg-success">Approved</span>
+                            {% else %}
+                                <span class="badge bg-warning">Pending</span>
+                            {% endif %}
+                        </li>
+                        {% if volunteer.synced_to_hubspot %}
+                        <li><strong>HubSpot ID:</strong> {{ volunteer.hubspot_id }}</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+            <div class="card-footer">
+                <form method="post" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Yes, Delete Volunteer</button>
+                </form>
+                <a href="{% url 'volunteer_detail' volunteer.pk %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}HubSpot Contact{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        {% if error %}
+            <div class="alert alert-danger">
+                <h4>Error retrieving contact from HubSpot</h4>
+                <p>{{ error }}</p>
+                <a href="{% url 'view_volunteers' %}" class="btn btn-secondary">Back to Volunteers</a>
+            </div>
+        {% else %}
+            <div class="card">
+                <div class="card-header">
+                    <h3>HubSpot Contact Details</h3>
+                    {% if contact.hubspot_id %}
+                        <small class="text-muted">HubSpot ID: {{ contact.id }}</small>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    {% if contact.properties %}
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5>Basic Information</h5>
+                                <table class="table table-sm">
+                                    {% for key, value in contact.properties.items %}
+                                        {% if key in 'firstname,lastname,email,phone' %}
+                                        <tr>
+                                            <th>{{ key|title }}</th>
+                                            <td>{{ value|default:"Not provided" }}</td>
+                                        </tr>
+                                        {% endif %}
+                                    {% endfor %}
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>Additional Information</h5>
+                                <table class="table table-sm">
+                                    {% for key, value in contact.properties.items %}
+                                        {% if key not in 'firstname,lastname,email,phone' %}
+                                        <tr>
+                                            <th>{{ key|title }}</th>
+                                            <td>
+                                                {% if value %}
+                                                    {% if key == 'date_of_birth' %}
+                                                        {{ value|date:"M d, Y" }}
+                                                    {% else %}
+                                                        {{ value|truncatechars:50 }}
+                                                    {% endif %}
+                                                {% else %}
+                                                    Not provided
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                        {% endif %}
+                                    {% endfor %}
+                                </table>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info">
+                            <p>Raw contact data from HubSpot:</p>
+                            <pre>{{ contact|pprint }}</pre>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="card-footer">
+                    <a href="{% url 'view_volunteers' %}" class="btn btn-secondary">Back to Volunteers</a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

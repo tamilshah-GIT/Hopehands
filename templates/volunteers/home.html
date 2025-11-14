@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - HopeHands Volunteer Management{% endblock %}
+
+{% block content %}
+<div class="jumbotron">
+    <h1 class="display-4">Welcome to HopeHands </h1>
+    <p class="lead">Volunteer Management System with HubSpot Integration  by Shah Alam</p>
+    <hr class="my-4">
+    <p>Manage volunteers, track approvals, and synchronize data with HubSpot CRM.</p>
+    <a class="btn btn-primary btn-lg" href="{% url 'create_volunteer' %}" role="button">Create New Volunteer</a>
+    <a class="btn btn-secondary btn-lg" href="{% url 'view_volunteers' %}" role="button">View All Volunteers</a>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Create Volunteer</h5>
+                <p class="card-text">Add new volunteer information to the system.</p>
+                <a href="{% url 'create_volunteer' %}" class="btn btn-primary">Create</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">View Volunteers</h5>
+                <p class="card-text">Browse and manage all volunteer records.</p>
+                <a href="{% url 'view_volunteers' %}" class="btn btn-primary">View</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Upload CSV</h5>
+                <p class="card-text">Bulk import volunteer data from CSV files.</p>
+                <a href="{% url 'upload_csv' %}" class="btn btn-primary">Upload</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
